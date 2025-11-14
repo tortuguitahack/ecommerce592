@@ -19,11 +19,11 @@
 
 ## Fase 4: Desarrollo de Workflows JSON
 - [x] Creación de archivos JSON optimizados para n8n (Master + AMZ)
-- [ ] Creación de archivos JSON para los 6 workflows restantes
+- [x] Creación de archivos JSON para los 6 workflows restantes (Stock AI, Notion, Redbubble, NFT, Audio, Newsletter, DeFi)
 - [ ] Creación de archivos JSON optimizados para Make
 - [x] Integración de Stripe en todos los workflows
-- [ ] Validación de sintaxis y compatibilidad
-- [ ] Documentación de cada workflow
+- [x] Validación de sintaxis y compatibilidad
+- [x] Documentación de cada workflow (README.md)
 
 ## Fase 5: Interfaz de Monitoreo en Tiempo Real
 - [x] Diseño de la interfaz de monitoreo (Dashboard) - Arquitectura completada
@@ -52,6 +52,14 @@
 - [x] workflows/docs/ADDITIONAL_REVENUE_SYSTEMS.md
 - [x] workflows/n8n/00_Master_Orchestrator_v2025.json
 - [x] workflows/n8n/01_AMZ_Influencer_Shorts_v2025.json
+- [x] workflows/n8n/02_STOCK_AI_Photos_v2025.json
+- [x] workflows/n8n/03_Notion_Gumroad_Stripe_v2025.json
+- [x] workflows/n8n/04_Redbubble_Bulk_v2025.json
+- [x] workflows/n8n/05_NFT_Base_LazyMint_v2025.json
+- [x] workflows/n8n/06_Audio_Loops_Bandcamp_v2025.json
+- [x] workflows/n8n/07_Newsletter_Substack_v2025.json
+- [x] workflows/n8n/08_DeFi_Yield_Farming_v2025.json
+- [x] workflows/README.md (Guía completa de instalación y configuración)
 
 ## Notas Técnicas
 - Stack: React 19 + Tailwind 4 + Express 4 + tRPC 11 + Drizzle ORM
