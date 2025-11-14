@@ -8,6 +8,7 @@ import TransactionsTable from "@/components/TransactionsTable";
 import AffiliateMetrics from "@/components/AffiliateMetrics";
 import APIUsageMetrics from "@/components/APIUsageMetrics";
 import MembershipMetrics from "@/components/MembershipMetrics";
+import AmazonTrackingManager from "@/components/AmazonTrackingManager";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, Download, Loader2 } from "lucide-react";
@@ -224,11 +225,12 @@ export default function Dashboard() {
 
             {/* Tabs */}
             <Tabs defaultValue="overview" className="w-full">
-              <TabsList className="grid w-full grid-cols-5 mb-6">
+              <TabsList className="grid w-full grid-cols-6 mb-6">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="affiliate">Affiliate</TabsTrigger>
                 <TabsTrigger value="api">API</TabsTrigger>
                 <TabsTrigger value="membership">Membership</TabsTrigger>
+                <TabsTrigger value="amazon">Amazon</TabsTrigger>
                 <TabsTrigger value="transactions">Transactions</TabsTrigger>
               </TabsList>
 
@@ -276,6 +278,11 @@ export default function Dashboard() {
                   monthlyRecurringRevenue={7640}
                   churnRate={1.5}
                 />
+              </TabsContent>
+
+              {/* Amazon Tracking Tab */}
+              <TabsContent value="amazon">
+                <AmazonTrackingManager />
               </TabsContent>
 
               {/* Transactions Tab */}

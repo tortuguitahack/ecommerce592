@@ -5,6 +5,7 @@ import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import * as db from "./db";
 import { z } from "zod";
 import { dashboardRouter } from "./routers/dashboard";
+import { amazonTrackingRouter } from "./routers/amazonTracking";
 
 export const appRouter = router({
   system: systemRouter,
@@ -293,6 +294,11 @@ export const appRouter = router({
    * DASHBOARD PROCEDURES
    */
   dashboard: dashboardRouter,
+
+  /**
+   * AMAZON TRACKING IDS PROCEDURES
+   */
+  amazonTracking: amazonTrackingRouter,
 });
 
 export type AppRouter = typeof appRouter;

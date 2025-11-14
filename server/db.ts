@@ -12,6 +12,7 @@ import {
   events,
   products,
   webhookEvents,
+  amazonTrackingIds,
 } from "../drizzle/schema";
 import { ENV } from "./_core/env";
 
@@ -733,6 +734,201 @@ export async function getAffiliateMetrics(userId: number, days: number = 30) {
     };
   } catch (error) {
     console.error("[Database] Failed to get affiliate metrics:", error);
+    return null;
+  }
+}
+
+/**
+ * AMAZON TRACKING IDS OPERATIONS
+ */
+export async function createAmazonTrackingId(data: {
+  userId: number;
+  region: string;
+  trackingId: string;
+}) {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    await db.insert(amazonTrackingIds).values({
+      userId: data.userId,
+      region: data.region,
+      trackingId: data.trackingId,
+    });
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to create Amazon tracking ID:", error);
+    return null;
+  }
+}
+
+export async function getAmazonTrackingIdsByRegion(userId: number, region: string) {
+  const db = await getDb();
+  if (!db) return [];
+
+  try {
+    return await db
+      .select()
+      .from(amazonTrackingIds)
+      .where(
+        and(
+          eq(amazonTrackingIds.userId, userId),
+          eq(amazonTrackingIds.region, region),
+          eq(amazonTrackingIds.isActive, true)
+        )
+      )
+      .orderBy(desc(amazonTrackingIds.performanceScore));
+  } catch (error) {
+    console.error("[Database] Failed to get Amazon tracking IDs:", error);
+    return [];
+  }
+}
+
+export async function getBestTrackingIdForRegion(userId: number, region: string) {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    const result = await db
+      .select()
+      .from(amazonTrackingIds)
+      .where(
+        and(
+          eq(amazonTrackingIds.userId, userId),
+          eq(amazonTrackingIds.region, region),
+          eq(amazonTrackingIds.isActive, true)
+        )
+      )
+      .orderBy(desc(amazonTrackingIds.performanceScore))
+      .limit(1);
+
+    return result.length > 0 ? result[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to get best tracking ID:", error);
+    return null;
+  }
+}
+
+export async function updateTrackingIdPerformance(
+  trackingIdId: number,
+  clicks: number,
+  conversions: number,
+  earnings: number
+) {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    const trackingId = await db
+      .select()
+      .from(amazonTrackingIds)
+      .where(eq(amazonTrackingIds.id, trackingIdId))
+      .limit(1);
+
+    if (!trackingId.length) return false;
+
+    const current = trackingId[0];
+    const newClicks = (current.totalClicks || 0) + clicks;
+    const newConversions = (current.totalConversions || 0) + conversions;
+    const newEarnings =
+      parseFloat((current.totalEarnings || "0").toString()) + earnings;
+
+    // Calcular performance score (conversion rate * earnings)
+    const conversionRate = newClicks > 0 ? newConversions / newClicks : 0;
+    const performanceScore = conversionRate * newEarnings;
+
+    await db
+      .update(amazonTrackingIds)
+      .set({
+        totalClicks: newClicks,
+        totalConversions: newConversions,
+        totalEarnings: newEarnings.toString(),
+        performanceScore: performanceScore.toString(),
+        lastUsed: new Date(),
+        updatedAt: new Date(),
+      })
+      .where(eq(amazonTrackingIds.id, trackingIdId));
+
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to update tracking ID performance:", error);
+    return false;
+  }
+}
+
+export async function getAllTrackingIdsForUser(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+
+  try {
+    return await db
+      .select()
+      .from(amazonTrackingIds)
+      .where(eq(amazonTrackingIds.userId, userId))
+      .orderBy(desc(amazonTrackingIds.performanceScore));
+  } catch (error) {
+    console.error("[Database] Failed to get all tracking IDs:", error);
+    return [];
+  }
+}
+
+export async function getTrackingIdMetrics(userId: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    const trackingIds = await db
+      .select()
+      .from(amazonTrackingIds)
+      .where(eq(amazonTrackingIds.userId, userId));
+
+    const totalEarnings = trackingIds.reduce(
+      (sum, t) => sum + parseFloat((t.totalEarnings || "0").toString()),
+      0
+    );
+    const totalClicks = trackingIds.reduce((sum, t) => sum + (t.totalClicks || 0), 0);
+    const totalConversions = trackingIds.reduce(
+      (sum, t) => sum + (t.totalConversions || 0),
+      0
+    );
+    const conversionRate = totalClicks > 0 ? (totalConversions / totalClicks) * 100 : 0;
+
+    // Group by region
+    const byRegion: Record<
+      string,
+      {
+        trackingIds: number;
+        earnings: number;
+        clicks: number;
+        conversions: number;
+      }
+    > = {};
+
+    trackingIds.forEach((t) => {
+      if (!byRegion[t.region]) {
+        byRegion[t.region] = {
+          trackingIds: 0,
+          earnings: 0,
+          clicks: 0,
+          conversions: 0,
+        };
+      }
+      byRegion[t.region].trackingIds += 1;
+      byRegion[t.region].earnings += parseFloat((t.totalEarnings || "0").toString());
+      byRegion[t.region].clicks += t.totalClicks || 0;
+      byRegion[t.region].conversions += t.totalConversions || 0;
+    });
+
+    return {
+      totalEarnings,
+      totalClicks,
+      totalConversions,
+      conversionRate,
+      byRegion,
+      totalTrackingIds: trackingIds.length,
+    };
+  } catch (error) {
+    console.error("[Database] Failed to get tracking ID metrics:", error);
     return null;
   }
 }

@@ -53,7 +53,16 @@
 - [x] Actualizar Dashboard.tsx para consumir datos reales
 - [x] Implementar polling/WebSockets para actualizaciones en tiempo real (refetchInterval configurado)
 
-## Fase 6: Entrega Final
+## Fase 6: Integración de Tracking IDs de Amazon
+- [x] Crear tabla en BD para almacenar Tracking IDs por región
+- [x] Implementar queries para gestionar Tracking IDs
+- [x] Crear procedimientos tRPC para CRUD de Tracking IDs
+- [ ] Actualizar workflow de Amazon Influencer con Tracking IDs dinámicos
+- [x] Crear panel de control para monitorear rendimiento por Tracking ID (AmazonTrackingManager.tsx)
+- [x] Implementar rotación inteligente de Tracking IDs (performance score based)
+- [x] Crear reportes de conversiones por región y Tracking ID (métricas en Dashboard)
+
+## Fase 7: Entrega Final
 - [ ] Compilación de todos los archivos JSON
 - [ ] Generación de documentación completa (README)
 - [ ] Instrucciones de instalación y configuración

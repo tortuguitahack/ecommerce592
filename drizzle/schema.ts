@@ -235,3 +235,25 @@ export const webhookEvents = mysqlTable("webhookEvents", {
 
 export type WebhookEvent = typeof webhookEvents.$inferSelect;
 export type InsertWebhookEvent = typeof webhookEvents.$inferInsert;
+
+/**
+ * Amazon Affiliate Tracking IDs
+ * Almacena los Tracking IDs de Amazon por region y usuario
+ */
+export const amazonTrackingIds = mysqlTable("amazonTrackingIds", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  region: varchar("region", { length: 50 }).notNull(), // US, UK, DE, FR, ES, IT, CA, AU, NL, PL, SE
+  trackingId: varchar("trackingId", { length: 100 }).notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  performanceScore: decimal("performanceScore", { precision: 5, scale: 2 }).default("0.00"),
+  totalClicks: int("totalClicks").default(0),
+  totalConversions: int("totalConversions").default(0),
+  totalEarnings: decimal("totalEarnings", { precision: 12, scale: 2 }).default("0.00"),
+  lastUsed: timestamp("lastUsed"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AmazonTrackingId = typeof amazonTrackingIds.$inferSelect;
+export type InsertAmazonTrackingId = typeof amazonTrackingIds.$inferInsert;

@@ -15,6 +15,13 @@
       "when": 1763092013824,
       "tag": "0001_wooden_living_mummy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1763094149517,
+      "tag": "0002_careless_pete_wisdom",
+      "breakpoints": true
     }
   ]
 }
