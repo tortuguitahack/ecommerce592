@@ -61,6 +61,9 @@
 - [x] Crear panel de control para monitorear rendimiento por Tracking ID (AmazonTrackingManager.tsx)
 - [x] Implementar rotación inteligente de Tracking IDs (performance score based)
 - [x] Crear reportes de conversiones por región y Tracking ID (métricas en Dashboard)
+- [x] Crear script de carga masiva de Tracking IDs (seed-tracking-ids-simple.mjs)
+- [x] Crear documentación de uso del script (scripts/README.md)
+- [x] Agregar comando npm para ejecutar el script (npm run seed:tracking-ids)
 
 ## Fase 7: Entrega Final
 - [ ] Compilación de todos los archivos JSON
