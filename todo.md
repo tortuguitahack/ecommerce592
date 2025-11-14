@@ -43,6 +43,16 @@
 - [x] Visualización de ingresos en tiempo real
 - [ ] Alertas y notificaciones
 
+## Fase 5.5: Conexión a Base de Datos
+- [x] Crear queries de BD para métricas de workflows
+- [x] Crear queries de BD para transacciones
+- [x] Crear queries de BD para affiliate metrics
+- [x] Crear queries de BD para API usage
+- [x] Crear queries de BD para membership metrics
+- [x] Crear procedimientos tRPC para cada métrica
+- [x] Actualizar Dashboard.tsx para consumir datos reales
+- [x] Implementar polling/WebSockets para actualizaciones en tiempo real (refetchInterval configurado)
+
 ## Fase 6: Entrega Final
 - [ ] Compilación de todos los archivos JSON
 - [ ] Generación de documentación completa (README)

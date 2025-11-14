@@ -590,3 +590,149 @@ export async function updateProductSales(productId: number, amount: number) {
 
   return true;
 }
+
+/**
+ * DASHBOARD METRICS OPERATIONS
+ */
+export async function getDashboardMetrics(userId: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    const userTransactions = await db
+      .select()
+      .from(transactions)
+      .where(eq(transactions.userId, userId))
+      .limit(50);
+
+    const totalEarnings = userTransactions
+      .filter((t) => t.status === "completed")
+      .reduce((sum, t) => sum + parseFloat(t.amount.toString()), 0);
+
+    const completedCount = userTransactions.filter((t) => t.status === "completed").length;
+    const successRate =
+      userTransactions.length > 0 ? (completedCount / userTransactions.length) * 100 : 0;
+
+    return {
+      totalEarnings,
+      totalWorkflows: 8,
+      activeExecutions: 0,
+      successRate,
+      recentTransactions: userTransactions.slice(0, 10),
+    };
+  } catch (error) {
+    console.error("[Database] Failed to get dashboard metrics:", error);
+    return null;
+  }
+}
+
+export async function getChartData(userId: number, days: number = 7) {
+  const db = await getDb();
+  if (!db) return [];
+
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const txns = await db
+      .select()
+      .from(transactions)
+      .where(
+        and(
+          eq(transactions.userId, userId),
+          gte(transactions.createdAt, startDate)
+        )
+      );
+
+    const chartData: Record<string, { earnings: number; executions: number }> = {};
+
+    txns.forEach((t) => {
+      const date = new Date(t.createdAt).toLocaleDateString("en-US", {
+        month: "2-digit",
+        day: "2-digit",
+      });
+      if (!chartData[date]) chartData[date] = { earnings: 0, executions: 0 };
+      chartData[date].earnings += parseFloat(t.amount.toString());
+      chartData[date].executions += 1;
+    });
+
+    return Object.entries(chartData)
+      .map(([time, data]) => ({
+        time,
+        ...data,
+      }))
+      .sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime());
+  } catch (error) {
+    console.error("[Database] Failed to get chart data:", error);
+    return [];
+  }
+}
+
+export async function getTransactionMetrics(userId: number, days: number = 30) {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const txns = await db
+      .select()
+      .from(transactions)
+      .where(
+        and(
+          eq(transactions.userId, userId),
+          gte(transactions.createdAt, startDate)
+        )
+      );
+
+    const completed = txns.filter((t) => t.status === "completed");
+    const totalRevenue = completed.reduce((sum, t) => sum + parseFloat(t.amount.toString()), 0);
+
+    return {
+      totalRevenue,
+      totalTransactions: txns.length,
+      completedTransactions: completed.length,
+      failedTransactions: txns.filter((t) => t.status === "failed").length,
+    };
+  } catch (error) {
+    console.error("[Database] Failed to get transaction metrics:", error);
+    return null;
+  }
+}
+
+export async function getAffiliateMetrics(userId: number, days: number = 30) {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const affiliates = await db
+      .select()
+      .from(affiliateCommissions)
+      .where(
+        and(
+          eq(affiliateCommissions.userId, userId),
+          gte(affiliateCommissions.createdAt, startDate)
+        )
+      );
+
+    const totalEarnings = affiliates.reduce(
+      (sum, a) => sum + parseFloat(a.commission.toString()),
+      0
+    );
+
+    return {
+      totalEarnings,
+      totalClicks: 0,
+      totalConversions: affiliates.length,
+      conversionRate: 0,
+      affiliateCount: affiliates.length,
+    };
+  } catch (error) {
+    console.error("[Database] Failed to get affiliate metrics:", error);
+    return null;
+  }
+}

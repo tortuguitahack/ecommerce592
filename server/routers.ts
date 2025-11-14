@@ -4,6 +4,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import * as db from "./db";
 import { z } from "zod";
+import { dashboardRouter } from "./routers/dashboard";
 
 export const appRouter = router({
   system: systemRouter,
@@ -291,44 +292,7 @@ export const appRouter = router({
   /**
    * DASHBOARD PROCEDURES
    */
-  dashboard: router({
-    getStats: publicProcedure.query(async () => {
-      const workflows = await db.getWorkflows();
-      const totalEarnings = await db.getTotalEarnings();
-
-      const totalExecutions = workflows.reduce((sum, w) => sum + w.executionCount, 0);
-      const totalErrors = workflows.reduce((sum, w) => sum + w.errorCount, 0);
-      const averageExecutionTime = Math.round(
-        workflows.reduce((sum, w) => sum + (w.averageExecutionTime || 0), 0) / workflows.length
-      );
-
-      return {
-        totalWorkflows: workflows.length,
-        totalExecutions,
-        totalErrors,
-        totalEarnings,
-        averageExecutionTime,
-        workflows: workflows.map((w) => ({
-          id: w.id,
-          name: w.name,
-          type: w.type,
-          status: w.status,
-          earnings: parseFloat(w.totalEarnings.toString()),
-          executionCount: w.executionCount,
-          errorCount: w.errorCount,
-          lastRun: w.lastRun,
-        })),
-      };
-    }),
-
-    getRecentTransactions: publicProcedure
-      .input(z.object({ limit: z.number().optional() }).optional())
-      .query(async ({ input }) => {
-        // This would need a function to get all transactions, not just by user
-        // For now, returning empty array
-        return [];
-      }),
-  }),
+  dashboard: dashboardRouter,
 });
 
 export type AppRouter = typeof appRouter;
