@@ -65,6 +65,16 @@
 - [x] Crear documentación de uso del script (scripts/README.md)
 - [x] Agregar comando npm para ejecutar el script (npm run seed:tracking-ids)
 
+## Fase 6.5: Conexión de Workflows de n8n al Dashboard
+- [x] Crear webhook handler para eventos de n8n (server/webhooks/n8n-handler.ts)
+- [x] Implementar endpoint /api/webhooks/n8n en Express (server/webhooks/index.ts)
+- [x] Crear procedimiento tRPC para registrar eventos de workflows (server/routers/webhooks.ts)
+- [x] Actualizar tabla de workflows con métricas en tiempo real (webhookEvents table)
+- [ ] Crear componente de monitoreo de eventos en tiempo real
+- [ ] Implementar WebSocket para actualizaciones instantáneas
+- [ ] Actualizar Dashboard con métricas en vivo de n8n
+- [ ] Crear documentación de integración con n8n
+
 ## Fase 7: Entrega Final
 - [ ] Compilación de todos los archivos JSON
 - [ ] Generación de documentación completa (README)

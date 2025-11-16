@@ -6,9 +6,11 @@ import * as db from "./db";
 import { z } from "zod";
 import { dashboardRouter } from "./routers/dashboard";
 import { amazonTrackingRouter } from "./routers/amazonTracking";
+import { webhooksRouter } from "./routers/webhooks";
 
 export const appRouter = router({
   system: systemRouter,
+  webhooks: webhooksRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
@@ -266,29 +268,7 @@ export const appRouter = router({
       }),
   }),
 
-  /**
-   * WEBHOOK PROCEDURES
-   */
-  webhooks: router({
-    createEvent: publicProcedure
-      .input(
-        z.object({
-          source: z.enum(["stripe", "n8n", "make"]),
-          eventId: z.string(),
-          eventType: z.string(),
-          payload: z.record(z.string(), z.any()),
-        })
-      )
-      .mutation(async ({ input }) => {
-        return await db.createWebhookEvent(input);
-      }),
 
-    markAsProcessed: protectedProcedure
-      .input(z.object({ webhookEventId: z.number(), error: z.string().optional() }))
-      .mutation(async ({ input }) => {
-        return await db.markWebhookEventAsProcessed(input.webhookEventId, input.error);
-      }),
-  }),
 
   /**
    * DASHBOARD PROCEDURES
