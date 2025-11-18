@@ -9,6 +9,8 @@ import AffiliateMetrics from "@/components/AffiliateMetrics";
 import APIUsageMetrics from "@/components/APIUsageMetrics";
 import MembershipMetrics from "@/components/MembershipMetrics";
 import AmazonTrackingManager from "@/components/AmazonTrackingManager";
+import { RealtimeEvents } from "@/components/RealtimeEvents";
+import { LiveTransactions } from "@/components/LiveTransactions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, Download, Loader2 } from "lucide-react";
@@ -16,6 +18,7 @@ import { RefreshCw, Download, Loader2 } from "lucide-react";
 export default function Dashboard() {
   const { user, isAuthenticated } = useAuth();
   const [refreshing, setRefreshing] = useState(false);
+  const [activeTab, setActiveTab] = useState('overview');
 
   // Queries tRPC para datos reales
   const metricsQuery = trpc.dashboard.metrics.useQuery(undefined, {
