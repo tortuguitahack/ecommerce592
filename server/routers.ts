@@ -5,6 +5,7 @@ import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import * as db from "./db";
 import { z } from "zod";
 import { dashboardRouter } from "./routers/dashboard";
+import { integrationsRouter } from "./routers/integrations";
 import { amazonTrackingRouter } from "./routers/amazonTracking";
 import { webhooksRouter } from "./routers/webhooks";
 
@@ -274,6 +275,7 @@ export const appRouter = router({
    * DASHBOARD PROCEDURES
    */
   dashboard: dashboardRouter,
+  integrations: integrationsRouter,
 
   /**
    * AMAZON TRACKING IDS PROCEDURES
