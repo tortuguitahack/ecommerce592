@@ -14,8 +14,10 @@ import { LiveTransactions } from "@/components/LiveTransactions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, Download, Loader2 } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function Dashboard() {
+  const [, navigate] = useLocation();
   const { user, isAuthenticated } = useAuth();
   const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
@@ -191,6 +193,12 @@ export default function Dashboard() {
             </p>
           </div>
           <div className="flex gap-2">
+            <Button
+              onClick={() => navigate('/integrations')}
+              size="sm"
+            >
+              Panel de Integraciones
+            </Button>
             <Button
               variant="outline"
               size="sm"
