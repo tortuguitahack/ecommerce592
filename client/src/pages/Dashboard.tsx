@@ -200,6 +200,13 @@ export default function Dashboard() {
               Panel de Integraciones
             </Button>
             <Button
+              onClick={() => navigate('/n8n-settings')}
+              size="sm"
+              variant="outline"
+            >
+              Configuración n8n
+            </Button>
+            <Button
               variant="outline"
               size="sm"
               onClick={handleRefresh}

@@ -6,6 +6,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import Integrations from "./pages/Integrations";
+import N8nSettings from "./pages/N8nSettings";
 import NotFound from "./pages/NotFound";
 
 function Router() {
@@ -14,6 +15,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/dashboard"} component={Dashboard} />
       <Route path={"/integrations"} component={Integrations} />
+      <Route path={"/n8n-settings"} component={N8nSettings} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
