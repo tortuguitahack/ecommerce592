@@ -257,3 +257,22 @@ export const amazonTrackingIds = mysqlTable("amazonTrackingIds", {
 
 export type AmazonTrackingId = typeof amazonTrackingIds.$inferSelect;
 export type InsertAmazonTrackingId = typeof amazonTrackingIds.$inferInsert;
+
+/**
+ * Alerts table
+ * Almacena alertas del sistema para monitoreo
+ */
+export const alerts = mysqlTable("alerts", {
+  id: int("id").autoincrement().primaryKey(),
+  type: varchar("type", { length: 100 }).notNull(), // "workflow_failure", "revenue_drop", "low_tracking_performance"
+  severity: mysqlEnum("severity", ["low", "medium", "high", "critical"]).default("medium").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  message: text("message").notNull(),
+  workflowId: varchar("workflowId", { length: 255 }),
+  metadata: json("metadata"),
+  read: boolean("read").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Alert = typeof alerts.$inferSelect;
+export type InsertAlert = typeof alerts.$inferInsert;

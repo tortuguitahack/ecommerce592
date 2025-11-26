@@ -9,11 +9,13 @@ import { integrationsRouter } from "./routers/integrations";
 import { amazonTrackingRouter } from "./routers/amazonTracking";
 import { webhooksRouter } from "./routers/webhooks";
 import { n8nSyncRouter } from "./routers/n8nSync";
+import { alertsRouter } from "./routers/alerts";
 
 export const appRouter = router({
   system: systemRouter,
   webhooks: webhooksRouter,
   n8nSync: n8nSyncRouter,
+  alerts: alertsRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

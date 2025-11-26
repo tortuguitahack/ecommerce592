@@ -11,6 +11,7 @@ import MembershipMetrics from "@/components/MembershipMetrics";
 import AmazonTrackingManager from "@/components/AmazonTrackingManager";
 import { RealtimeEvents } from "@/components/RealtimeEvents";
 import { LiveTransactions } from "@/components/LiveTransactions";
+import { AlertsPanel } from "@/components/AlertsPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, Download, Loader2 } from "lucide-react";
@@ -250,6 +251,7 @@ export default function Dashboard() {
                 <TabsTrigger value="membership">Membership</TabsTrigger>
                 <TabsTrigger value="amazon">Amazon</TabsTrigger>
                 <TabsTrigger value="transactions">Transactions</TabsTrigger>
+              <TabsTrigger value="alerts">Alertas</TabsTrigger>
               </TabsList>
 
               {/* Overview Tab */}
@@ -301,6 +303,11 @@ export default function Dashboard() {
               {/* Amazon Tracking Tab */}
               <TabsContent value="amazon">
                 <AmazonTrackingManager />
+              </TabsContent>
+
+              {/* Alerts Tab */}
+              <TabsContent value="alerts">
+                <AlertsPanel />
               </TabsContent>
 
               {/* Transactions Tab */}
