@@ -105,7 +105,24 @@
 - [ ] Implementar UI para enviar eventos de prueba
 - [ ] Validar procesamiento de eventos
 
-## Fase 12: Entrega Final
+## Fase 12: Integración Avanzada de n8n con Dominio Real
+- [x] Crear servicio n8nAdvanced.ts con API completa (server/integrations/n8nAdvanced.ts)
+- [x] Implementar registro automático de webhooks
+- [x] Crear página de configuración mejorada (N8nSettings.tsx)
+- [x] Implementar sincronización bidireccional (n8nBidirectionalSync.ts)
+- [x] Crear página de monitoreo de workflows (WorkflowMonitor.tsx)
+- [x] Validar y testear integración (tests vitest completados)
+
+## Fase 13: Integración con Instancia Local de n8n
+- [x] Conectar a n8n en http://localhost:5678
+- [x] Registrar webhooks automáticamente
+- [x] Crear servicio de sincronización bidireccional
+- [x] Implementar página de monitoreo de workflows
+- [x] Crear tests vitest para validar integración
+- [ ] Documentar configuración de webhooks
+- [ ] Crear guía de uso del monitor
+
+## Fase 14: Entrega Final
 - [ ] Compilación de todos los archivos JSON
 - [ ] Generación de documentación completa (README)
 - [ ] Instrucciones de instalación y configuración
@@ -148,3 +165,10 @@
 - [x] client/src/pages/Dashboard.tsx
 - [x] client/src/pages/Home.tsx (Landing page mejorada)
 - [x] client/src/App.tsx (Rutas actualizadas)
+- [x] server/integrations/n8nAdvanced.ts (Integración avanzada con n8n)
+- [x] server/integrations/n8nBidirectionalSync.ts (Sincronización bidireccional)
+- [x] server/routers/n8nBidirectionalSync.ts (Router tRPC para sincronización)
+- [x] server/integrations/__tests__/n8nAdvanced.test.ts (Tests para n8nAdvanced)
+- [x] server/integrations/__tests__/n8nBidirectionalSync.test.ts (Tests para sincronización)
+- [x] client/src/pages/WorkflowMonitor.tsx (Página de monitoreo de workflows)
+- [x] client/src/App.tsx (Ruta /workflow-monitor agregada)

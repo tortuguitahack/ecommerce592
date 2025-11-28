@@ -9,12 +9,14 @@ import { integrationsRouter } from "./routers/integrations";
 import { amazonTrackingRouter } from "./routers/amazonTracking";
 import { webhooksRouter } from "./routers/webhooks";
 import { n8nSyncRouter } from "./routers/n8nSync";
+import { n8nBidirectionalSyncRouter } from "./routers/n8nBidirectionalSync";
 import { alertsRouter } from "./routers/alerts";
 
 export const appRouter = router({
   system: systemRouter,
   webhooks: webhooksRouter,
   n8nSync: n8nSyncRouter,
+  n8nBidirectionalSync: n8nBidirectionalSyncRouter,
   alerts: alertsRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),

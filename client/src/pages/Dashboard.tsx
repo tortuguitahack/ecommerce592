@@ -195,8 +195,15 @@ export default function Dashboard() {
           </div>
           <div className="flex gap-2">
             <Button
+              onClick={() => navigate('/workflow-monitor')}
+              size="sm"
+            >
+              Monitor de Workflows
+            </Button>
+            <Button
               onClick={() => navigate('/integrations')}
               size="sm"
+              variant="outline"
             >
               Panel de Integraciones
             </Button>
