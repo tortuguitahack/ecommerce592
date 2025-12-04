@@ -195,8 +195,16 @@ export default function Dashboard() {
           </div>
           <div className="flex gap-2">
             <Button
+              onClick={() => navigate('/expert')}
+              size="sm"
+              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+            >
+              🚀 Dashboard Experto
+            </Button>
+            <Button
               onClick={() => navigate('/workflow-monitor')}
               size="sm"
+              variant="outline"
             >
               Monitor de Workflows
             </Button>
