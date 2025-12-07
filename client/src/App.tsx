@@ -9,6 +9,7 @@ import Integrations from "./pages/Integrations";
 import N8nSettings from "./pages/N8nSettings";
 import { WorkflowMonitor } from "./pages/WorkflowMonitor";
 import { ExpertDashboard } from "./pages/ExpertDashboard";
+import { AdvancedPayment } from "./pages/AdvancedPayment";
 import NotFound from "./pages/NotFound";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
       <Route path={"/n8n-settings"} component={N8nSettings} />
       <Route path={"/workflow-monitor"} component={WorkflowMonitor} />
       <Route path={"/expert"} component={ExpertDashboard} />
+      <Route path={"/advanced-payment"} component={AdvancedPayment} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

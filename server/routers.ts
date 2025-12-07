@@ -11,6 +11,7 @@ import { webhooksRouter } from "./routers/webhooks";
 import { n8nSyncRouter } from "./routers/n8nSync";
 import { n8nBidirectionalSyncRouter } from "./routers/n8nBidirectionalSync";
 import { expertControlRouter } from "./routers/expertControl";
+import { advancedPaymentRouter } from "./routers/advancedPayment";
 import { alertsRouter } from "./routers/alerts";
 
 export const appRouter = router({
@@ -19,6 +20,7 @@ export const appRouter = router({
   n8nSync: n8nSyncRouter,
   n8nBidirectionalSync: n8nBidirectionalSyncRouter,
   expert: expertControlRouter,
+  advancedPayment: advancedPaymentRouter,
   alerts: alertsRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
