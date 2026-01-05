@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import StatsCards from "@/components/StatsCards";
@@ -62,7 +62,22 @@ export default function Dashboard() {
   };
 
   const handleExport = () => {
-    console.log("Exporting data...");
+    const data = {
+      metrics,
+      chartData,
+      transactions,
+      affiliateMetrics,
+      transactionMetrics,
+      exportDate: new Date().toISOString(),
+    };
+    const json = JSON.stringify(data, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `dashboard-export-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   if (!isAuthenticated) {
@@ -209,11 +224,18 @@ export default function Dashboard() {
               Monitor de Workflows
             </Button>
             <Button
-              onClick={() => navigate('/integrations')}
+              onClick={() => navigate('/advanced-payment')}
               size="sm"
-              variant="outline"
+              className="bg-green-600 hover:bg-green-700 text-white"
             >
-              Panel de Integraciones
+              💳 Pagos Avanzados
+            </Button>
+            <Button
+              onClick={() => navigate('/config')}
+              size="sm"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white"
+            >
+              ⚙️ Configuración Central
             </Button>
             <Button
               onClick={() => navigate('/n8n-settings')}

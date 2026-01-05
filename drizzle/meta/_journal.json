@@ -29,6 +29,13 @@
       "when": 1764096672916,
       "tag": "0003_right_junta",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1767417181163,
+      "tag": "0004_premium_ezekiel",
+      "breakpoints": true
     }
   ]
 }

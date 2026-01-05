@@ -12,16 +12,20 @@ import { n8nSyncRouter } from "./routers/n8nSync";
 import { n8nBidirectionalSyncRouter } from "./routers/n8nBidirectionalSync";
 import { expertControlRouter } from "./routers/expertControl";
 import { advancedPaymentRouter } from "./routers/advancedPayment";
+import { n8nOllamaRouter } from "./routers/n8nOllama";
 import { alertsRouter } from "./routers/alerts";
+import { ecommerceRouter } from "./routers/ecommerce";
 
 export const appRouter = router({
   system: systemRouter,
   webhooks: webhooksRouter,
   n8nSync: n8nSyncRouter,
   n8nBidirectionalSync: n8nBidirectionalSyncRouter,
+  n8nOllama: n8nOllamaRouter,
   expert: expertControlRouter,
   advancedPayment: advancedPaymentRouter,
   alerts: alertsRouter,
+  ecommerce: ecommerceRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

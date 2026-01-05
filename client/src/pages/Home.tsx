@@ -32,7 +32,7 @@ export default function Home() {
             <>
               <span className="text-gray-300">Bienvenido, {user?.name}</span>
               <Button
-                onClick={() => navigate("/")}
+                onClick={() => navigate("/dashboard")}
                 className="bg-blue-600 hover:bg-blue-700"
               >
                 Dashboard
@@ -81,7 +81,11 @@ export default function Home() {
                   Comenzar Ahora
                 </Button>
               )}
-              <Button variant="outline" size="lg">
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => window.open('https://github.com', '_blank')}
+              >
                 Ver Documentacion
               </Button>
             </div>
