@@ -15,6 +15,7 @@ import { advancedPaymentRouter } from "./routers/advancedPayment";
 import { n8nOllamaRouter } from "./routers/n8nOllama";
 import { alertsRouter } from "./routers/alerts";
 import { ecommerceRouter } from "./routers/ecommerce";
+import { stripeCheckoutRouter } from "./routers/stripeCheckout";
 
 export const appRouter = router({
   system: systemRouter,
@@ -26,6 +27,7 @@ export const appRouter = router({
   advancedPayment: advancedPaymentRouter,
   alerts: alertsRouter,
   ecommerce: ecommerceRouter,
+  stripeCheckout: stripeCheckoutRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

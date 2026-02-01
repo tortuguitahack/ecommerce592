@@ -13,6 +13,7 @@ import { AdvancedPayment } from "./pages/AdvancedPayment";
 import CentralConfig from "./pages/CentralConfig";
 import ProductCatalog from "./pages/ProductCatalog";
 import Checkout from "./pages/Checkout";
+import StripePayments from "./pages/StripePayments";
 import NotFound from "./pages/NotFound";
 
 function Router() {
@@ -28,6 +29,7 @@ function Router() {
       <Route path={"/config"} component={CentralConfig} />
       <Route path={"/products"} component={ProductCatalog} />
       <Route path={"/checkout"} component={Checkout} />
+      <Route path={"/stripe-payments"} component={StripePayments} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
