@@ -36,6 +36,13 @@
       "when": 1767417181163,
       "tag": "0004_premium_ezekiel",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1770706812547,
+      "tag": "0005_confused_chamber",
+      "breakpoints": true
     }
   ]
 }

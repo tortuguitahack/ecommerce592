@@ -16,6 +16,9 @@ import { n8nOllamaRouter } from "./routers/n8nOllama";
 import { alertsRouter } from "./routers/alerts";
 import { ecommerceRouter } from "./routers/ecommerce";
 import { stripeCheckoutRouter } from "./routers/stripeCheckout";
+import { catalogImportRouter } from "./routers/catalogImport";
+import { perfectSyncRouter } from "./routers/perfectSync";
+import { stripeWebhookRouter } from "./routers/stripeWebhook";
 
 export const appRouter = router({
   system: systemRouter,
@@ -28,6 +31,9 @@ export const appRouter = router({
   alerts: alertsRouter,
   ecommerce: ecommerceRouter,
   stripeCheckout: stripeCheckoutRouter,
+  catalogImport: catalogImportRouter,
+  perfectSync: perfectSyncRouter,
+  stripeWebhook: stripeWebhookRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

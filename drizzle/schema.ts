@@ -207,6 +207,9 @@ export const products = mysqlTable("products", {
   category: varchar("category", { length: 100 }).notNull(), // "notion_template", "audio_pack", "api_plan", etc.
   stripeProductId: varchar("stripeProductId", { length: 255 }).unique(),
   stripePriceId: varchar("stripePriceId", { length: 255 }).unique(),
+  stripeLink: varchar("stripeLink", { length: 500 }).unique(), // Direct checkout link from Stripe
+  imageUrl: text("imageUrl"),
+  downloadUrl: text("downloadUrl"),
   isActive: boolean("isActive").default(true).notNull(),
   totalSales: int("totalSales").default(0).notNull(),
   totalRevenue: decimal("totalRevenue", { precision: 12, scale: 2 }).default("0").notNull(),
