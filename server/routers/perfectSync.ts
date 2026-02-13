@@ -19,7 +19,7 @@ export const perfectSyncRouter = router({
       z.object({
         type: z.enum(["payment", "order", "product", "webhook"]),
         source: z.enum(["stripe", "n8n", "ollama", "internal"]),
-        payload: z.record(z.any()),
+        payload: z.unknown(),
       })
     )
     .mutation(async ({ input }) => {
@@ -30,7 +30,7 @@ export const perfectSyncRouter = router({
         eventType,
         eventSource,
         "pending",
-        input.payload
+        (input.payload || {}) as Record<string, any>
       );
       return { success: true, message: "Event queued for processing" };
     }),

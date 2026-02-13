@@ -18,8 +18,8 @@ export const stripeWebhookRouter = router({
         api_version: z.string().optional(),
         created: z.number(),
         data: z.object({
-          object: z.record(z.any()),
-          previous_attributes: z.record(z.any()).optional(),
+          object: z.unknown(),
+          previous_attributes: z.unknown().optional(),
         }),
         livemode: z.boolean(),
         pending_webhooks: z.number(),
