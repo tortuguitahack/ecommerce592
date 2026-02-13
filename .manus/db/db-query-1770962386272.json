@@ -1,0 +1,9 @@
+{
+  "query": "ALTER TABLE products ADD COLUMN IF NOT EXISTS gumroadLink VARCHAR(500); ALTER TABLE products ADD COLUMN IF NOT EXISTS lemonLink VARCHAR(500); ALTER TABLE products ADD COLUMN IF NOT EXISTS whopLink VARCHAR(500); ALTER TABLE products ADD COLUMN IF NOT EXISTS kofiLink VARCHAR(500);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user MXRFVfGkVkWRs9U.root --database VMRLHVnowJdd9dsRRvpJu7 --execute ALTER TABLE products ADD COLUMN IF NOT EXISTS gumroadLink VARCHAR(500); ALTER TABLE products ADD COLUMN IF NOT EXISTS lemonLink VARCHAR(500); ALTER TABLE products ADD COLUMN IF NOT EXISTS whopLink VARCHAR(500); ALTER TABLE products ADD COLUMN IF NOT EXISTS kofiLink VARCHAR(500);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1659
+}

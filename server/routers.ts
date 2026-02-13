@@ -19,6 +19,7 @@ import { stripeCheckoutRouter } from "./routers/stripeCheckout";
 import { catalogImportRouter } from "./routers/catalogImport";
 import { perfectSyncRouter } from "./routers/perfectSync";
 import { stripeWebhookRouter } from "./routers/stripeWebhook";
+import { multiPaymentImportRouter } from "./routers/multiPaymentImport";
 
 export const appRouter = router({
   system: systemRouter,
@@ -34,6 +35,7 @@ export const appRouter = router({
   catalogImport: catalogImportRouter,
   perfectSync: perfectSyncRouter,
   stripeWebhook: stripeWebhookRouter,
+  multiPaymentImport: multiPaymentImportRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

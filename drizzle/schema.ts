@@ -204,10 +204,14 @@ export const products = mysqlTable("products", {
   description: text("description"),
   price: decimal("price", { precision: 12, scale: 2 }).notNull(),
   currency: varchar("currency", { length: 3 }).default("USD").notNull(),
-  category: varchar("category", { length: 100 }).notNull(), // "notion_template", "audio_pack", "api_plan", etc.
+  category: varchar("category", { length: 100 }).notNull(),
   stripeProductId: varchar("stripeProductId", { length: 255 }).unique(),
   stripePriceId: varchar("stripePriceId", { length: 255 }).unique(),
-  stripeLink: varchar("stripeLink", { length: 500 }).unique(), // Direct checkout link from Stripe
+  stripeLink: varchar("stripeLink", { length: 500 }),
+  gumroadLink: varchar("gumroadLink", { length: 500 }),
+  lemonLink: varchar("lemonLink", { length: 500 }),
+  whopLink: varchar("whopLink", { length: 500 }),
+  kofiLink: varchar("kofiLink", { length: 500 }),
   imageUrl: text("imageUrl"),
   downloadUrl: text("downloadUrl"),
   isActive: boolean("isActive").default(true).notNull(),

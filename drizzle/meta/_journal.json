@@ -43,6 +43,13 @@
       "when": 1770706812547,
       "tag": "0005_confused_chamber",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1770962185637,
+      "tag": "0006_premium_loki",
+      "breakpoints": true
     }
   ]
 }
