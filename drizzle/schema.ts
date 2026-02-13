@@ -339,6 +339,122 @@ export type OrderItem = typeof orderItems.$inferSelect;
 export type InsertOrderItem = typeof orderItems.$inferInsert;
 
 /**
+ * YinAITechYang Products table
+ * Specialized table for YinAITechYang ecosystem with advanced features
+ */
+export const yinAITechYangProducts = mysqlTable("yinAITechYangProducts", {
+  id: int("id").autoincrement().primaryKey(),
+  uid: varchar("uid", { length: 36 }).notNull().unique(), // UUID
+  baseId: varchar("baseId", { length: 255 }).notNull().unique(), // Stripe product ID
+  title: varchar("title", { length: 500 }).notNull(),
+  category: varchar("category", { length: 100 }).notNull(), // service, product, workflow, template
+  description: text("description"),
+  ecosystem: varchar("ecosystem", { length: 100 }).default("YinAITechYang").notNull(),
+  level: varchar("level", { length: 50 }).notNull(), // starter, ready, advanced, expert
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
+  language: varchar("language", { length: 10 }).default("en").notNull(), // es, en
+  avatarColor: varchar("avatarColor", { length: 50 }),
+  version: varchar("version", { length: 50 }).notNull(), // v2026.0, v2026.1
+  sourceUrl: text("sourceUrl"),
+  integrityHash: varchar("integrityHash", { length: 255 }).notNull(), // SHA256 hash
+  watchdog: boolean("watchdog").default(true).notNull(),
+  originalDate: timestamp("originalDate"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type YinAITechYangProduct = typeof yinAITechYangProducts.$inferSelect;
+export type InsertYinAITechYangProduct = typeof yinAITechYangProducts.$inferInsert;
+
+/**
+ * Product Formats table
+ * Stores available formats for each YinAITechYang product
+ */
+export const productFormats = mysqlTable("productFormats", {
+  id: int("id").autoincrement().primaryKey(),
+  productId: int("productId").notNull(),
+  type: varchar("type", { length: 50 }).notNull(), // audio, video, ebook, pdf, code
+  duration: varchar("duration", { length: 50 }), // 15min, 1h, etc.
+  pages: int("pages"), // for ebooks
+  fileSize: varchar("fileSize", { length: 50 }), // 100MB, 1GB, etc.
+  url: text("url"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ProductFormat = typeof productFormats.$inferSelect;
+export type InsertProductFormat = typeof productFormats.$inferInsert;
+
+/**
+ * Product Distribution table
+ * Tracks distribution channels for each product
+ */
+export const productDistribution = mysqlTable("productDistribution", {
+  id: int("id").autoincrement().primaryKey(),
+  productId: int("productId").notNull(),
+  web: boolean("web").default(true).notNull(),
+  mobile: boolean("mobile").default(true).notNull(),
+  offline: boolean("offline").default(false).notNull(),
+  mirrored: boolean("mirrored").default(false).notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ProductDistribution = typeof productDistribution.$inferSelect;
+export type InsertProductDistribution = typeof productDistribution.$inferInsert;
+
+/**
+ * Product Billing table
+ * Stores billing information for products
+ */
+export const productBilling = mysqlTable("productBilling", {
+  id: int("id").autoincrement().primaryKey(),
+  productId: int("productId").notNull(),
+  descriptor: varchar("descriptor", { length: 255 }),
+  unitLabel: varchar("unitLabel", { length: 100 }),
+  taxCode: varchar("taxCode", { length: 50 }),
+  currency: varchar("currency", { length: 3 }).default("USD").notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ProductBilling = typeof productBilling.$inferSelect;
+export type InsertProductBilling = typeof productBilling.$inferInsert;
+
+/**
+ * Sync Events table
+ * Tracks synchronization events for YinAITechYang products
+ */
+export const syncEvents = mysqlTable("syncEvents", {
+  id: int("id").autoincrement().primaryKey(),
+  productId: int("productId").notNull(),
+  eventType: varchar("eventType", { length: 100 }).notNull(), // import, update, delete, validate
+  status: mysqlEnum("status", ["pending", "success", "failed", "partial"]).default("pending").notNull(),
+  source: varchar("source", { length: 100 }).notNull(), // json_import, api, webhook
+  details: json("details"),
+  error: text("error"),
+  duration: int("duration"), // milliseconds
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SyncEvent = typeof syncEvents.$inferSelect;
+export type InsertSyncEvent = typeof syncEvents.$inferInsert;
+
+/**
+ * Integrity Checks table
+ * Monitors data integrity and security
+ */
+export const integrityChecks = mysqlTable("integrityChecks", {
+  id: int("id").autoincrement().primaryKey(),
+  productId: int("productId").notNull(),
+  hashBefore: varchar("hashBefore", { length: 255 }).notNull(),
+  hashAfter: varchar("hashAfter", { length: 255 }).notNull(),
+  status: mysqlEnum("status", ["valid", "modified", "corrupted"]).default("valid").notNull(),
+  checkType: varchar("checkType", { length: 100 }).notNull(), // import, update, sync
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type IntegrityCheck = typeof integrityChecks.$inferSelect;
+export type InsertIntegrityCheck = typeof integrityChecks.$inferInsert;
+
+/**
  * Downloads table
  * Almacena descargas autorizadas post-pago
  */

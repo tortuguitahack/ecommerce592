@@ -50,6 +50,13 @@
       "when": 1770962185637,
       "tag": "0006_premium_loki",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1770971542367,
+      "tag": "0007_dry_chat",
+      "breakpoints": true
     }
   ]
 }
