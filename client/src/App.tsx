@@ -10,6 +10,7 @@ import N8nSettings from "./pages/N8nSettings";
 import { WorkflowMonitor } from "./pages/WorkflowMonitor";
 import { ExpertDashboard } from "./pages/ExpertDashboard";
 import { AdvancedPayment } from "./pages/AdvancedPayment";
+import { MonitoringDashboard } from "./pages/MonitoringDashboard";
 import CentralConfig from "./pages/CentralConfig";
 import ProductCatalog from "./pages/ProductCatalog";
 import Checkout from "./pages/Checkout";
@@ -32,6 +33,7 @@ function Router() {
       <Route path={"/checkout"} component={Checkout} />
       <Route path={"/stripe-payments"} component={StripePayments} />
       <Route path={"/catalog-import"} component={CatalogImport} />
+      <Route path={"/monitoring"} component={MonitoringDashboard} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
