@@ -22,6 +22,7 @@ import { stripeWebhookRouter } from "./routers/stripeWebhook";
 import { multiPaymentImportRouter } from "./routers/multiPaymentImport";
 import { yinAITechYangRouter } from "./routers/yinAITechYang";
 import { bidirectionalSyncRouter } from "./routers/bidirectionalSync";
+import { databaseOptimizerRouter } from "./routers/databaseOptimizer";
 
 export const appRouter = router({
   system: systemRouter,
@@ -40,6 +41,7 @@ export const appRouter = router({
   multiPaymentImport: multiPaymentImportRouter,
   yinAITechYang: yinAITechYangRouter,
   bidirectionalSync: bidirectionalSyncRouter,
+  databaseOptimizer: databaseOptimizerRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
