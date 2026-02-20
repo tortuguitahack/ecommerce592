@@ -25,6 +25,7 @@ import { bidirectionalSyncRouter } from "./routers/bidirectionalSync";
 import { databaseOptimizerRouter } from "./routers/databaseOptimizer";
 import { exponentialMultiplierRouter } from "./routers/exponentialMultiplier";
 import { leaderboardRouter } from "./routers/leaderboard";
+import { purchaseWebhooksRouter } from "./routers/purchaseWebhooks";
 
 export const appRouter = router({
   system: systemRouter,
@@ -46,6 +47,7 @@ export const appRouter = router({
   databaseOptimizer: databaseOptimizerRouter,
   exponentialMultiplier: exponentialMultiplierRouter,
   leaderboard: leaderboardRouter,
+  purchaseWebhooks: purchaseWebhooksRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
