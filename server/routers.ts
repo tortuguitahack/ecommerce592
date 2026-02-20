@@ -24,6 +24,7 @@ import { yinAITechYangRouter } from "./routers/yinAITechYang";
 import { bidirectionalSyncRouter } from "./routers/bidirectionalSync";
 import { databaseOptimizerRouter } from "./routers/databaseOptimizer";
 import { exponentialMultiplierRouter } from "./routers/exponentialMultiplier";
+import { leaderboardRouter } from "./routers/leaderboard";
 
 export const appRouter = router({
   system: systemRouter,
@@ -44,6 +45,7 @@ export const appRouter = router({
   bidirectionalSync: bidirectionalSyncRouter,
   databaseOptimizer: databaseOptimizerRouter,
   exponentialMultiplier: exponentialMultiplierRouter,
+  leaderboard: leaderboardRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
