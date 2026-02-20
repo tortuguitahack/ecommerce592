@@ -57,6 +57,13 @@
       "when": 1770971542367,
       "tag": "0007_dry_chat",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1771286647825,
+      "tag": "0008_numerous_callisto",
+      "breakpoints": true
     }
   ]
 }

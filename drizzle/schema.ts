@@ -359,6 +359,11 @@ export const yinAITechYangProducts = mysqlTable("yinAITechYangProducts", {
   integrityHash: varchar("integrityHash", { length: 255 }).notNull(), // SHA256 hash
   watchdog: boolean("watchdog").default(true).notNull(),
   originalDate: timestamp("originalDate"),
+  // Exponential Multiplier fields
+  purchaseCount: int("purchaseCount").default(0).notNull(),
+  multiplier: decimal("multiplier", { precision: 10, scale: 4 }).default("1.0000").notNull(),
+  visibilityBoost: decimal("visibilityBoost", { precision: 10, scale: 2 }).default("0").notNull(),
+  lastPurchaseDate: timestamp("lastPurchaseDate"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
