@@ -1,0 +1,48 @@
+{
+  "products": [
+    {
+      "id": "PROD_002",
+      "title": "Maestría en Prompt Engineering",
+      "category": "Cyber-Security",
+      "price": 6.99,
+      "level": "starter",
+      "language": "ES",
+      "ecosystem": "YinAITechYang",
+      "image": "https://loremflickr.com/1000/700/cyber,tech?lock=2",
+      "active": true,
+      "multiplier": 1,
+      "hash": "f673cfb88cf182e6b4f10fc705bb386d33d3a0cca209631bc7830c6cd4ecfd08"
+    },
+    {
+      "id": "PROD_001",
+      "title": "Protocolo Nexus: IA Avanzada",
+      "category": "Quantum AI",
+      "price": 6.99,
+      "level": "ready",
+      "language": "EN",
+      "ecosystem": "YinAITechYang",
+      "image": "https://loremflickr.com/1000/700/cyber,tech?lock=1",
+      "active": true,
+      "multiplier": 1,
+      "hash": "8e2e142ad6af0a30bbe3fb73ada687481140e1749e6ea4a25e1d86b97c9e736d"
+    },
+    {
+      "id": "PROD_003",
+      "title": "SaaS Automation Framework",
+      "category": "SaaS Scale",
+      "price": 6.99,
+      "level": "superpremium",
+      "language": "DE",
+      "ecosystem": "YinAITechYang",
+      "image": "https://loremflickr.com/1000/700/cyber,tech?lock=3",
+      "active": true,
+      "multiplier": 1,
+      "hash": "52526880fd2d4c61ba8a6c3190291eb7965966fe8aefe2a4dd14b57841c0c0ed"
+    }
+  ],
+  "metadata": {
+    "total": 3,
+    "timestamp": "2026-05-01T08:35:53.307Z",
+    "version": "2.0"
+  }
+}
