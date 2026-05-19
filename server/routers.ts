@@ -26,6 +26,7 @@ import { databaseOptimizerRouter } from "./routers/databaseOptimizer";
 import { exponentialMultiplierRouter } from "./routers/exponentialMultiplier";
 import { leaderboardRouter } from "./routers/leaderboard";
 import { purchaseWebhooksRouter } from "./routers/purchaseWebhooks";
+import { stripeRouter } from "./routers/stripe";
 
 export const appRouter = router({
   system: systemRouter,
@@ -48,6 +49,7 @@ export const appRouter = router({
   exponentialMultiplier: exponentialMultiplierRouter,
   leaderboard: leaderboardRouter,
   purchaseWebhooks: purchaseWebhooksRouter,
+  stripe: stripeRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

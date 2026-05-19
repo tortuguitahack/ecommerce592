@@ -1,0 +1,48 @@
+{
+  "build_command": "pnpm run build",
+  "capabilities": [
+    "db",
+    "server",
+    "user"
+  ],
+  "dev_command": "pnpm run dev",
+  "env_vars": {
+    "DATABASE_URL": "mysql://MXRFVfGkVkWRs9U.root:WZtt3P6JwXfU071ACv8J@gateway02.us-east-1.prod.aws.tidbcloud.com:4000/VMRLHVnowJdd9dsRRvpJu7?ssl={\"rejectUnauthorized\":true}"
+  },
+  "experiments": null,
+  "git_remote": {
+    "repo_url": "s3://vida-prod-gitrepo/webdev-git/310519663158518876/VMRLHVnowJdd9dsRRvpJu7",
+    "access_key_id": "ASIAZV3A2ECZBK4LCZO4",
+    "secret_access_key": "/pm/No7bvZ5mEH9o523ZjA12CJdaACIP1/KnG3Qr",
+    "session_token": "IQoJb3JpZ2luX2VjEAcaCXVzLWVhc3QtMSJGMEQCIFOUS7iuqSONk4aLhA8OXgys3UWom+4ZMUwwsYkxTB33AiBC9a4ptjfrA0y0w47wWzoSTxkhgDFCf9m+EyTq8d9+qir/AwjQ//////////8BEAQaDDY2NTM4NjA5ODg2NiIMx6M07ITpwAEiCiBXKtMDlF+pukTvvSUKA47NTCtUDpR6bcNqVcRFS9XI4SyLPfytjBYAm7+HFfI/bdIAd4rRZl1nqQTaAzQPuX6f6/qVhlYjMIb2MXukv2NTTfUuqflnNnzHsrCY0G3L8dBsFu002M0Tt+i7g5s1P+fcyz/GcLRFTVyBWnjwzaMQunKJK709WK9nK29e5VFg/BCO+hpPGw3JRP2JF1uiocLmldn2+sdeyxyGKA5Zrpbzux2IKnW8qYkIxDUcrkhEQQ6JzA/Xk3AhT1rPfUgiHxP6FI8ugtP3W81dTeJx9pIHkPSWr3au3dLUAVa+CHcBKwvlzPOHC1pOs0H3L/ta+pHyeybUVw86MAwfwfwCKYtqiLAGHq4W+CCUCDEoQa0Sf0DAwaJuTKna/ay1wyOafeOjv9EvU9liZ9n6LZsUvDGXsjiSGM0hE0hOAzl1+sPYggNcRv263T3CtRIW0YitRc6SYYrPP3Ams/2optAt0nM2T0/qz0xB/OLvaoLBTDrmSL2L1t8CJlVAL9/GPFCfYU5Fafo1ikkSpPalewHaYB5MroXbkeMgqcMW2PID+EIM/jIm2I38kmF65vBGT9i4CwEFVG/SfEMLpA3INBbxDuOpRJoUm4ZAD+Qw65Cw0AY6ngHajZYbPteSzeCc5H3/xcvOsqQ13sWMPg6xlHStkJHVFVvoT8l+tiidMp+rmJaGk14EntzGRhjav6375sDCLexsFK/cJzyICNce4kayZNRCbelRAN3rqyI1J+cCQW4vAbjIUzYbYraJuu8DxmVo3IyS7RRzCed0CV8yQIiit9WN0fVZ2Jx4iQpnBZeLkiZQ5EEPz0nvJzK97omsKGd/pQ==",
+    "expiration": "2026-05-19T18:51:23.000Z"
+  },
+  "name": "ecosistema_monitoreo",
+  "path": "/home/ubuntu/ecosistema_monitoreo",
+  "port": 3000,
+  "secrets": {
+    "BUILT_IN_FORGE_API_KEY": "nb8keCYfghqEwMvSyjQNAo",
+    "BUILT_IN_FORGE_API_URL": "https://forge.manus.ai",
+    "JWT_SECRET": "Th6hKFsVWr6ko69DvU5Ckz",
+    "N8N_API_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ZmM1YjdhNS00MTY3LTQ3MDItODMwOS0zNDIyMWNkMDM5ZjEiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzY0MzY5NjIwfQ.ZRAdQZeWY_R0v_K4ugdF96LF_sFTZaYdVgJjdBzZvIw",
+    "N8N_API_URL": "http://localhost:5678",
+    "N8N_MCP_TOKEN": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ZmM1YjdhNS00MTY3LTQ3MDItODMwOS0zNDIyMWNkMDM5ZjEiLCJpc3MiOiJuOG4iLCJhdWQiOiJtY3Atc2VydmVyLWFwaSIsImp0aSI6ImMyOTU3NWFlLTM3OTctNGFlOC04MzEyLWM4YmNlNjc1YTZkNyIsImlhdCI6MTc2NTIxNzE2Mn0.eruxRaxgr1mAG4DzX8UijcArrAS4Mb9r5ZQIXj4N4h0",
+    "N8N_MCP_URL": "http://localhost:5678/mcp-server/http",
+    "OAUTH_SERVER_URL": "https://api.manus.im",
+    "OLLAMA_API_URL": "ssh-ed25519AAAAC3NzaC1lZDI1NTE5AAAAIIPMXD7irJVJ51xudOOh9yABCN90RnP/DypwvCVmjo3Y",
+    "OWNER_NAME": "dihacktor",
+    "OWNER_OPEN_ID": "TTuhKqR6Kb9MeXn6Bpc6og",
+    "VITE_ANALYTICS_ENDPOINT": "https://manus-analytics.com",
+    "VITE_ANALYTICS_WEBSITE_ID": "4b37d09f-cf01-423d-8468-d637f173ce20",
+    "VITE_APP_ID": "VMRLHVnowJdd9dsRRvpJu7",
+    "VITE_APP_LOGO": "https://files.manuscdn.com/user_upload_by_module/web_dev_logo/310519663158518876/crTNQGJMNwDfgeRo.png",
+    "VITE_APP_TITLE": "Ecosistema de Automatización - Dashboard de Monitoreo",
+    "VITE_FRONTEND_FORGE_API_KEY": "FQ5huvVhiB9faHJY8nibYS",
+    "VITE_FRONTEND_FORGE_API_URL": "https://forge.manus.ai",
+    "VITE_OAUTH_PORTAL_URL": "https://manus.im",
+    "http://localhost:5678/settings/api": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ZmM1YjdhNS00MTY3LTQ3MDItODMwOS0zNDIyMWNkMDM5ZjEiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzY0MzY5NjIwfQ.ZRAdQZeWY_R0v_K4ugdF96LF_sFTZaYdVgJjdBzZvIw",
+    "stripe": "pk_live_51ST9cH4YMUnMEYPN03U7ZKjyl1dbwFhksTUTbPEk6LBxblOFlhLSxgYY6zcUk5tnp5BBQYpjjSInzKpUNSlxH8gb00i4BcMyvH"
+  },
+  "template_id": "web-db-user",
+  "test_command": "pnpm test"
+}

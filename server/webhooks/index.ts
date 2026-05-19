@@ -1,5 +1,6 @@
-import { Express, Request, Response } from "express";
+import express, { Express, Request, Response } from "express";
 import { handleN8nWebhook } from "./n8n-handler";
+import handleStripeWebhook from "./stripe";
 
 /**
  * Registrar rutas de webhooks en Express
@@ -33,22 +34,23 @@ export function registerWebhookRoutes(app: Express) {
   /**
    * Webhook para eventos de Stripe
    * POST /api/webhooks/stripe
+   * Nota: Debe estar antes de express.json() para verificar firma
    */
-  app.post("/api/webhooks/stripe", async (req: Request, res: Response) => {
-    try {
-      // TODO: Implementar handler de Stripe
-      res.status(200).json({
-        success: true,
-        message: "Stripe webhook received (not implemented yet)",
-      });
-    } catch (error) {
-      console.error("[Stripe Webhook] Error:", error);
-      res.status(500).json({
-        success: false,
-        error: error instanceof Error ? error.message : "Internal server error",
-      });
+  app.post(
+    "/api/webhooks/stripe",
+    express.raw({ type: "application/json" }),
+    async (req: Request, res: Response) => {
+      try {
+        await handleStripeWebhook(req, res);
+      } catch (error) {
+        console.error("[Stripe Webhook] Error:", error);
+        res.status(500).json({
+          success: false,
+          error: error instanceof Error ? error.message : "Internal server error",
+        });
+      }
     }
-  });
+  );
 
   /**
    * Webhook para eventos de Make
@@ -83,4 +85,5 @@ export function registerWebhookRoutes(app: Express) {
   });
 
   console.log("[Webhooks] Routes registered successfully");
+  console.log("[Webhooks] Stripe webhook endpoint: POST /api/webhooks/stripe");
 }
