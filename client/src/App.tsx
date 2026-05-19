@@ -18,6 +18,7 @@ import StripePayments from "./pages/StripePayments";
 import CatalogImport from "./pages/CatalogImport";
 import { ExponentialMultiplierDashboard } from "./pages/ExponentialMultiplierDashboard";
 import Leaderboard from "./pages/Leaderboard";
+import Analytics from "./pages/Analytics";
 import NotFound from "./pages/NotFound";
 
 function Router() {
@@ -38,6 +39,7 @@ function Router() {
       <Route path={"/monitoring"} component={MonitoringDashboard} />
       <Route path={"/multiplier"} component={ExponentialMultiplierDashboard} />
       <Route path={"/leaderboard"} component={Leaderboard} />
+      <Route path={"/analytics"} component={Analytics} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
