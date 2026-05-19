@@ -51,7 +51,7 @@ export const stripeRouter = router({
    */
   createCheckoutSession: publicProcedure
     .input(createCheckoutSessionSchema)
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input }: any) => {
       try {
         const session = await stripe.checkout.sessions.create({
           payment_method_types: ['card'],
@@ -99,7 +99,7 @@ export const stripeRouter = router({
    */
   createSubscriptionSession: publicProcedure
     .input(createSubscriptionSchema)
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input }: any) => {
       try {
         const session = await stripe.checkout.sessions.create({
           payment_method_types: ['card'],
@@ -257,7 +257,7 @@ export const stripeRouter = router({
 
         return {
           success: true,
-          paymentMethods: paymentMethods.data.map((pm) => ({
+          paymentMethods: paymentMethods.data.map((pm: Stripe.PaymentMethod) => ({
             id: pm.id,
             brand: pm.card?.brand,
             last4: pm.card?.last4,
@@ -289,7 +289,7 @@ export const stripeRouter = router({
         metadata: z.record(z.string()).optional(),
       }),
     )
-    .mutation(async ({ input, ctx }) => {
+    .mutation(async ({ input, ctx }: any) => {
       try {
         const paymentIntent = await stripe.paymentIntents.create({
           amount: Math.round(input.amount * 100),

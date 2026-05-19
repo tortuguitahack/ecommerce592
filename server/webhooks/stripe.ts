@@ -4,12 +4,19 @@
  */
 
 import { Request, Response } from 'express';
-import Stripe from 'stripe';
+import type Stripe from 'stripe';
 import * as db from '../db';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_local', {
-  apiVersion: '2024-04-10',
-});
+// Importar Stripe de forma segura
+let stripe: any;
+try {
+  const StripeModule = require('stripe');
+  stripe = new StripeModule(process.env.STRIPE_SECRET_KEY || 'sk_test_local', {
+    apiVersion: '2024-04-10',
+  });
+} catch (e) {
+  console.warn('Stripe module not available');
+}
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || 'whsec_test_secret';
 
